@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Psykolog i Aarhus | Sofie Lund</title>
+    <meta name="description" content="Autoriseret psykolog i Aarhus C. Hjælp til angst, stress, depression og sorg samt parsamtaler. Bed om en første samtale online, uden at skulle ringe." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a href="#indhold" class="skip-link">Spring til indhold</a>
+
+    <header>
+      <a href="#" class="logo">Sofie Lund · Psykolog</a>
+      <button class="menu-knap" aria-expanded="false" aria-controls="hovedmenu"><span aria-hidden="true">☰</span> Menu</button>
+      <!-- One-page: menuen linker til sektioner på samme side med #id -->
+      <nav id="hovedmenu">
+        <a href="#om">Om mig</a>
+        <a href="#priser">Priser</a>
+        <a href="#book">Book samtale</a>
+      </nav>
+    </header>
+
+    <main id="indhold">
+      <section class="hero">
+        <h1>Et roligt sted at tale om det, der er svært</h1>
+        <p>Jeg er autoriseret psykolog i Aarhus C og hjælper voksne, der kæmper med angst, stress, depression eller sorg.</p>
+        <a href="#book" class="knap">Bed om en første samtale</a>
+        <p class="lille">Du behøver ikke ringe. Du kan skrive til mig herunder.</p>
+      </section>
+
+      <section id="om">
+        <h2>Om mig</h2>
+        <p>Jeg hedder Sofie Lund og har arbejdet som psykolog i over 15 år. Mine samtaler foregår i et roligt lokale på Frederiksgade, og vi går altid frem i dit tempo.</p>
+        <h3>Jeg hjælper med</h3>
+        <ul>
+          <li>Angst og bekymringer</li>
+          <li>Stress og udbrændthed</li>
+          <li>Depression og nedtrykthed</li>
+          <li>Sorg og kriser</li>
+          <li>Parsamtaler</li>
+        </ul>
+      </section>
+
+      <section id="priser">
+        <h2>Priser</h2>
+        <ul class="prisliste">
+          <li><span>Individuel samtale (50 min)</span> <strong>1.100 kr.</strong></li>
+          <li><span>Parsamtale (75 min)</span> <strong>1.500 kr.</strong></li>
+        </ul>
+        <p>Har du en henvisning fra din læge, kan du få tilskud til samtalerne. Spørg mig gerne, så forklarer jeg reglerne.</p>
+      </section>
+
+      <section id="book">
+        <h2>Bed om en første samtale</h2>
+        <p>Udfyld formularen, så kontakter jeg dig inden for to hverdage med forslag til en tid.</p>
+        <p class="note"><strong>Skriv ikke, hvorfor du søger hjælp.</strong> Det taler vi om i trygge rammer, når vi mødes.</p>
+
+        <!-- action="#" er midlertidig: formularen sendes rigtigt afsted i lektion 14 -->
+        <form class="booking" action="#" method="post">
+         
+        <div>
+          <label for="navn">Navn</label>
+          <input type="text" id="navn" name="navn" autocomplete="name" required>
+        </div>
+
+          <fieldset>
+        <legend>Hvordan vil du kontaktes?</legend>
+        <label><input type="radio" id="valg-email" name="kontakt" value="mail" required>E-mail</label>
+        <label><input type="radio" id="valg-tel" name="kontakt" value="telefon">Telefon</label>
+      </fieldset>
+
+      <div id="felt-mail">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" autocomplete="email">
+      </div>
+
+      <div id="felt-telefon">
+      <label for="telefon">Telefon</label>
+      <input type="tel" id="telefon" name="tlf" autocomplete="tel">
+      </div>
+
+        <fieldset>
+        <legend>Foretrukket tidspunkt? (valgfrit)</legend>
+        <label><input type="radio" name="tidspunkt" value="formiddag">Formiddag (08-12)</label>
+      <label><input type="radio" name="tidspunkt" value="eftermiddag">Eftermiddag (12-16)</label>
+      <label><input type="radio" name="tidspunkt" value="begge">Kan oftest både for- og eftermiddag</label>
+    </fieldset>
+
+
+      
+
+    
+        
+
+
+          <!-- Oplysningspligt: fortæl HVOR man kan læse om sine data, lige ved knappen -->
+          <p class="lille">Når du sender formularen, behandler jeg dine oplysninger som beskrevet i min <a href="privatliv.html">privatlivspolitik</a>.</p>
+          <button type="submit" class="knap">Send anmodning</button>
+        </form>
+
+        <p>Du er også velkommen til at <a href="tel:+4586123456">ringe på 86 12 34 56</a> eller <a href="mailto:kontakt@sofielund.dk">skrive en e-mail</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <h2>Sofie Lund</h2>
+        <p>Autoriseret psykolog</p>
+        <p>&copy; 2026 Sofie Lund</p>
+        <p><a href="privatliv.html">Privatlivspolitik</a></p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <p><a href="tel:+4586123456">86 12 34 56</a></p>
+        <p><a href="mailto:kontakt@sofielund.dk">kontakt@sofielund.dk</a></p>
+      </div>
+      <div>
+        <h2>Adresse</h2>
+        <address>
+          Frederiksgade 20, 1. sal<br />
+          8000 Aarhus C
+        </address>
+      </div>
+    </footer>
+  </body>
+</html>
