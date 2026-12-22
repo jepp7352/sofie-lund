@@ -57,8 +57,15 @@
         <p>Udfyld formularen, så kontakter jeg dig inden for to hverdage med forslag til en tid.</p>
         <p class="note"><strong>Skriv ikke, hvorfor du søger hjælp.</strong> Det taler vi om i trygge rammer, når vi mødes.</p>
 
-        <!-- action="#" er midlertidig: formularen sendes rigtigt afsted i lektion 14 -->
-        <form class="booking" action="#" method="post">
+        <!--
+          Netlify Forms:
+          - name="booking": navnet, formularen får i Netlifys oversigt
+          - data-netlify="true": får Netlify til at opsamle indsendelser
+          - action="/tak.html": den side, klienten sendes til bagefter
+          - netlify-honeypot: en skjult "fælde" mod spam-robotter
+        -->
+        <form class="booking" name="booking" action="/tak.html" method="post" data-netlify="true" netlify-honeypot="bot-field">
+          <p hidden><label>Udfyld ikke dette felt: <input name="bot-field"></label></p>
          
         <div>
           <label for="navn">Navn</label>
