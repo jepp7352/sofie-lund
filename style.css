@@ -61,10 +61,15 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25
 main section { padding: 2.5rem 1.25rem; max-width: 46rem; margin: 0 auto; }
 .hero {
   max-width: none; text-align: center; background: var(--farve-lys);
-  padding: 3rem 1.25rem;
+  padding: 62vw 1.25rem  3rem;
+  background-image: url("billeder/hero.jpg");
+  background-size: 100% auto;
+  background-position: top;
+  background-repeat: no-repeat;
 }
 .hero h1 { font-size: 1.9rem; margin-top: 0; }
 .hero p { max-width: 36rem; margin: 0 auto 1rem; }
+.hero .lille {margin-top: 1rem;}
 .lille { font-size: 0.95rem; }
 
 .knap {
@@ -127,7 +132,12 @@ address { font-style: normal; }
   header { flex-direction: row; justify-content: space-between; }
   .js .menu-knap { display: none; }
   .js nav { display: flex; }
-  .hero { padding: 5rem 1.25rem; }
+  .hero { 
+    padding: 5rem max(1.25rem, calc((100% - 70rem) / 2));
+background-image: linear-gradient(to right, var(--farve-lys)35%, transparent 65%), url("billeder/hero.jpg");
+background-size: cover; 
+background-position: 65% 20%;}
+    .hero-tekst { max-width: 45%; }
   .hero h1 { font-size: 2.6rem; }
   .knap { display: inline-block; }
   .booking .knap { align-self: flex-start; }
