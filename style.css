@@ -12,6 +12,7 @@
   --farve-tekst:   #2b2b2b;
   --skrift-tekst: "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --skrift-overskrift: Georgia, "Times New Roman", serif;
+  --bredde: 70rem;   /* hvor bredt indholdet må blive */
 }
 
 /* ---------- 2. GRUNDLAG ---------- */
@@ -23,7 +24,7 @@ body {
   font-size: 17px;
   line-height: 1.7;                      /* lidt mere luft end tandlægen: roligere */
   color: var(--farve-tekst);
-  background: #fff;
+  background: #f7f7f5;
 }
 h1, h2, h3 { font-family: var(--skrift-overskrift); color: var(--farve-primaer); line-height: 1.25; }
 h2 { margin-top: 0; }
@@ -58,7 +59,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25
 .js nav.aaben a { padding: 0.75rem; width: 100%; text-align: center; }
 
 /* ---------- 5. SEKTIONER ---------- */
-main section { padding: 3.5rem max(1.25rem, calc((100% - 46rem) / 2)); }
+main section { padding: 3.5rem max(1.25rem, calc((100% - var(--bredde)) / 2)); }
 #priser { background: var(--farve-lys); }
 .hero {
   max-width: none; text-align: center; background: var(--farve-lys);
@@ -150,7 +151,7 @@ address { font-style: normal; }
   .js .menu-knap { display: none; }
   .js nav { display: flex; }
   .hero { 
-    padding: 5rem max(1.25rem, calc((100% - 70rem) / 2));
+    padding: 5rem max(1.25rem, calc((100% - var(--bredde)) / 2));
 background-image: linear-gradient(to right, var(--farve-lys)35%, transparent 65%), url("billeder/hero.jpg");
 background-size: cover; 
 background-position: 65% 20%;}
@@ -160,7 +161,7 @@ background-position: 65% 20%;}
   .booking .knap { align-self: flex-start; }
   footer {
     flex-direction: row; justify-content: space-between; text-align: center;
-    padding-inline: max(1.25rem, calc((100% - 46rem) / 2));
+    padding-inline: max(1.25rem, calc((100% - var(--bredde)) / 2));
   
 
   }
@@ -169,7 +170,46 @@ background-position: 65% 20%;}
 .oeveside {
   margin: 0;
   padding: 0.75rem 1rem;
-  background: #1a1a1a;
+  background: #39573d;
   color: #ffffff;
   text-align: center;
+}
+/* ---------- 9. BREDERE INDHOLD ---------- */
+/* Tekst, priser og formular må ikke blive for brede at læse */
+main section > p, .prisliste, .note, .booking { max-width: 42rem; }
+
+@media (min-width: 768px) {
+  header { padding-inline: max(1.25rem, calc((100% - var(--bredde)) / 2)); }   /* flugter med resten */
+  .hjaelp { grid-template-columns: repeat(3, 1fr); }                    /* tre kort pr. række */
+}
+@media (min-width: 900px) {
+  .om-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }   /* billedet er nu først */
+  .om-top .rum { margin: 0; order: -1; }                                                        /* flyt billedet forrest */
+}
+/* ---------- 10. CENTRERET INDHOLD ---------- */
+
+#om h3, #priser, #book { text-align: center; }     /* teksten i midten */
+#om h3 { margin-top: 3.5rem; }     /* samme luft som over de andre afsnit */
+
+/* Kasserne har en maksimal bredde og stilles i midten */
+#priser > p, #book > p, .prisliste, .booking { margin-inline: auto; }
+
+.booking { text-align: left; }                   /* formularen læses fra venstre */
+.hjaelp li { text-align: center; }
+
+@media (min-width: 768px) {
+  .booking .knap { align-self: center; }
+.hjaelp { display: flex; flex-wrap: wrap-reverse; justify-content: center; }   /* de to sidste kort i midten */
+.hjaelp li { flex: 0 1 calc((100% - 1.5rem) / 3); }                    /* tre kort pr. række */
+}
+/* ---------- 11. BALANCE ---------- */
+#om h3 { font-size: 1.5em; }                               /* samme størrelse som de andre overskrifter */
+.hjaelp li, .note {
+  border: 0px solid var(--farve-primaer);                  /* grøn kant hele vejen rundt */
+  border-radius: 12px;
+}
+
+@media (min-width: 768px) {
+  .hero { text-align: left; }                              /* flugter med logoet og "Om mig" */
+  .hero p { margin-inline: 0; }
 }
