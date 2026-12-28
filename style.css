@@ -213,3 +213,7 @@ main section > p, .prisliste, .note, .booking { max-width: 42rem; }
   .hero { text-align: left; }                              /* flugter med logoet og "Om mig" */
   .hero p { margin-inline: 0; }
 }
+/* ---------- BLØD RULNING ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior:smooth; }                /* det engelske ord for "blød" eller "glat" */
+}
