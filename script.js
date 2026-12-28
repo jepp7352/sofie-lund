@@ -65,7 +65,7 @@ menu.querySelectorAll("a").forEach(function (link) {
   });
 });
 /* ---------- ØVEFORMULAR: vis takkesiden uden at sende noget ---------- */
-const booking = document.querySelector(".menu");   // formularens klasse, med punktum foran
+const booking = document.querySelector(".booking");   // formularens klasse, med punktum foran
 
 if (booking) {
   booking.addEventListener("submit", function () {
