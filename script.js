@@ -64,3 +64,11 @@ menu.querySelectorAll("a").forEach(function (link) {
     menuKnap.setAttribute("aria-expanded", false);
   });
 });
+/* ---------- ØVEFORMULAR: vis takkesiden uden at sende noget ---------- */
+const booking = document.querySelector(".menu");   // formularens klasse, med punktum foran
+
+if (booking) {
+  booking.addEventListener("submit", function () {
+    window.location.href = "tak.html";                // filen med takkesiden
+  });
+}
