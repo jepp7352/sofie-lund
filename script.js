@@ -72,3 +72,18 @@ if (booking) {
     window.location.href = "tak.html";                // filen med takkesiden
   });
 }
+/* ---------- TEKSTEN TONER FREM ---------- */
+const dele = document.querySelectorAll(".hero ~ section > *");   // hver del af afsnittene efter velkomsten
+
+const vagt = new IntersectionObserver(function (maalinger) {
+  maalinger.forEach(function (maaling) {
+    if (!maaling.isIntersecting) return;                        // ikke på skærmen endnu
+    maaling.target.classList.replace("venter", "vises");
+    vagt.unobserve(maaling.target);                             // kun første gang
+  });
+}, { rootMargin: "0px 0px -10% 0px" });
+
+dele.forEach(function (del) {
+  del.classList.add("venter");
+  vagt.observe(del);
+});

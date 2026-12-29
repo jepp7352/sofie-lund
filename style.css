@@ -226,3 +226,11 @@ main section > p, .prisliste, .note, .booking { max-width: 42rem; }
 .uddannelse { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--farve-lys); border-radius: 12px; }
 #om .side .uddannelse h3 { margin-top: 0; }
 .uddannelse p { margin-bottom: 0; }
+/* ---------- 13. TEKSTEN TONER FREM ---------- */
+@media screen and (prefers-reduced-motion: no-preference) {   /* kun hvis man ikke har slået animationer fra */
+  .venter { opacity:0; }
+  .vises { animation: ton-frem 1s ease backwards; }
+}
+@keyframes ton-frem {
+  from { opacity: 0; transform: translateY(0.75rem); }   /* starter usynlig og lidt længere nede */
+}
