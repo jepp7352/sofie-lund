@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt psykolog Sofie Lund i Aarhus C | Skriv eller ring</title>
+  <meta name="description" content="Skriv til psykolog Sofie Lund i Aarhus C uden at skulle ringe. Du får svar inden for to hverdage. Se også telefon, e-mail, adresse og akut hjælp.">
+  <!-- noindex: Sofie Lund er opdigtet, så øvesiden skal ikke findes på Google -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#dfe3bf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232c2d27'/%3E%3Cpath d='M5 5h10v22H5zM17 5h10v22H17z' fill='%23dfe3bf'/%3E%3C/svg%3E">
+  <link rel="preload" href="skrift/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="script.js?v=2" defer></script>
+</head>
+<body>
+  <a href="#indhold" class="skip-link">Spring til indhold</a>
+  <p class="oeveside">Øveside: Sofie Lund er opdigtet, billederne er lavet med AI, og formularen sender ikke noget.</p>
+
+  <header class="linje"><div class="ramme">
+    <a class="navn" href="index.html">Sofie Lund</a>
+    <a class="til-kontakt" href="kontakt.html" aria-current="page">Kontakt</a>
+    <button class="menu-knap" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedmenu"><i></i></button>
+    <nav id="hovedmenu" aria-label="Hovedmenu"><ul>
+      <li class="kun-mobil"><a href="index.html">Forside</a></li>
+      <li><a href="det-hjaelper-jeg-med.html">Det hjælper jeg med</a></li>
+      <li><a href="om-mig.html">Om mig</a></li>
+      <li><a href="priser.html">Priser</a></li>
+      <li class="kun-mobil"><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+    </ul></nav>
+  </div></header>
+
+  <main id="indhold">
+    <section class="lys kontakt"><div class="ramme">
+      <div class="kort">
+        <h1>Kontakt</h1>
+        <p>Skriv dit navn, og hvordan jeg får fat i dig. Jeg svarer inden for to hverdage med forslag til en tid.</p>
+        <p><strong>Du skal ikke skrive, hvorfor du søger hjælp.</strong> Det taler vi om, når vi mødes.</p>
+      </div>
+      <form class="booking">
+        <label for="navn">Navn<input type="text" id="navn" name="navn" autocomplete="name" required></label>
+        <fieldset>
+          <legend>Hvordan skal jeg svare dig?</legend>
+          <div class="valg">
+            <label><input type="radio" id="valg-email" name="kontakt" value="mail" required>E-mail</label>
+            <label><input type="radio" id="valg-tel" name="kontakt" value="telefon">Telefon</label>
+          </div>
+        </fieldset>
+        <label for="email" id="felt-mail">E-mail<input type="email" id="email" name="email" autocomplete="email"></label>
+        <label for="telefon" id="felt-telefon">Telefon<input type="tel" id="telefon" name="tlf" autocomplete="tel"></label>
+        <fieldset>
+          <legend>Hvornår passer det dig bedst? (valgfrit)</legend>
+          <div class="valg">
+            <label><input type="radio" id="tid-for" name="tidspunkt" value="formiddag">Kl. 8-12</label>
+            <label><input type="radio" id="tid-efter" name="tidspunkt" value="eftermiddag">Kl. 12-16</label>
+            <label><input type="radio" id="tid-begge" name="tidspunkt" value="begge">Begge dele</label>
+          </div>
+        </fieldset>
+        <p class="lille">Jeg bruger kun dine oplysninger til at svare dig. Læs mere i <a href="privatliv.html">privatlivspolitikken</a>.</p>
+        <button type="submit" class="knap">Send</button>
+        <p role="status"></p>
+      </form>
+      <div class="ellers">
+        <h2>Ring eller skriv en mail</h2>
+        <p class="direkte">Telefon <a href="tel:+4500000000">00 00 00 00</a><br><a href="mailto:kontakt@example.com">kontakt@example.com</a><br>Eksempelgade 20, 1. sal<br>8000 Aarhus&nbsp;C</p>
+        <div class="akut">
+          <h2>Har du brug for akut hjælp?</h2>
+          <p>Ring <a href="tel:112">112</a>, hvis du eller andre er i livsfare. Har du tanker om selvmord, kan du ringe til Livslinien på <a href="tel:+4570201201">70 201 201</a>. Lægevagten i Region Midtjylland har nummer <a href="tel:+4570113131">70 11 31 31</a>.</p>
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="ramme">
+    <div><p><strong>Sofie Lund</strong></p><p>Autoriseret psykolog</p><p><a href="privatliv.html">Privatlivspolitik</a></p></div>
+    <address>Eksempelgade 20, 1. sal<br>8000 Aarhus C<br>CVR 00000000</address>
+    <p>Ring 112 ved livsfare. Har du tanker om selvmord, kan du ringe til Livslinien på <a href="tel:+4570201201">70 201 201</a>.</p>
+  </div></footer>
+</body>
+</html>

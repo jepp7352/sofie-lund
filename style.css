@@ -1,236 +1,223 @@
 /* =====================================================
    PSYKOLOG SOFIE LUND: MOBIL FØRST
-   Bygget på de samme mønstre som Klinik Smil.
-   Farverne er et forslag: skift dem gerne, men tjek kontrasten.
+   Ideen: Sofie sidder i et vindue. Farven er græsset udenfor,
+   områderne er vinduets ruder, og lyset falder ind over siden.
    ===================================================== */
 
-/* ---------- 1. FARVER OG SKRIFT ---------- */
+/* ---------- 1. SKRIFT OG FARVER ---------- */
+@font-face { font-family: Newsreader; src: url(skrift/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(skrift/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
-  --farve-primaer: #4a6b5d;   /* dæmpet salviegrøn: rolig. 5,9:1 mod hvid */
-  --farve-accent:  #9c4f2e;   /* varm terrakotta til knapper. 5,9:1 mod hvid */
-  --farve-lys:     #f6f1ea;   /* varm sandfarve til baggrunde */
-  --farve-tekst:   #2b2b2b;
-  --skrift-tekst: "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --skrift-overskrift: Georgia, "Times New Roman", serif;
-  --bredde: 70rem;   /* hvor bredt indholdet må blive */
+  --graes: #dfe3bf;    /* lyset græs uden for vinduet: store flader */
+  --sol:   #eef0d8;    /* hvor solen rammer */
+  --hvid:  #fdfdf9;
+  --tekst: #2c2d27;    /* Sofies koksgrå bukser */
+  --rosa:  #9f3747;    /* accent, kun til knapper og links. Ca. 7:1 mod hvid */
+  --kant:  clamp(20px, 4.5vw, 64px);
+  --luft:  clamp(68px, 9vw, 128px);
 }
 
 /* ---------- 2. GRUNDLAG ---------- */
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }        /* menu-links glider ned til sektionen */
-body {
-  margin: 0;
-  font-family: var(--skrift-tekst);
-  font-size: 17px;
-  line-height: 1.7;                      /* lidt mere luft end tandlægen: roligere */
-  color: var(--farve-tekst);
-  background: #f7f7f5;
-}
-h1, h2, h3 { font-family: var(--skrift-overskrift); color: var(--farve-primaer); line-height: 1.25; }
-h2 { margin-top: 0; }
-a { color: var(--farve-accent); }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 66px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color-scheme: light; background: var(--hvid); color: var(--tekst); font: 400 18px/1.6 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 400; line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(40px, 5.6vw, 76px); }
+h3 { font-size: clamp(25px, 2.1vw, 30px); line-height: 1.15; letter-spacing: -.01em; }
+p { margin: 0 0 1em; max-width: 60ch; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--rosa); text-underline-offset: 4px; }
+a[href^="tel"] { white-space: nowrap; }
+img { display: block; width: 100%; height: auto; }
+.ramme { max-width: 1376px; margin: auto; padding-inline: var(--kant); }
+.knap { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border: 0; border-radius: 4px; background: var(--rosa); color: #fff; font: 600 18px "Instrument Sans", sans-serif; text-decoration: none; cursor: pointer; transition: background .2s; }
+.knap:hover { background: #7f2937; }
+:focus-visible { outline: 3px solid var(--tekst); outline-offset: 3px; }
+.skip-link { position: absolute; left: -999px; z-index: 50; padding: 12px; background: #fff; }
+.skip-link:focus { left: 12px; top: 12px; }
+.oeveside { max-width: none; margin: 0; padding: 7px var(--kant); background: var(--tekst); color: #fff; font-size: 14px; line-height: 1.4; text-align: center; }
 
-/* ---------- 3. TILGÆNGELIGHED ---------- */
-.skip-link {
-  position: absolute; top: -100px; left: 1rem; z-index: 100;
-  padding: 0.75rem 1.25rem; background: #fff; color: var(--farve-primaer);
-  font-weight: bold; border-radius: 0 0 8px 8px;
-}
-.skip-link:focus { top: 0; }
-:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }
-
-/* ---------- 4. HEADER OG MOBILMENU ---------- */
-header {
-  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
-  padding: 1rem; background: var(--farve-primaer);
-}
-header a { color: #fff; text-decoration: none; }
-.logo { font-weight: bold; font-size: 1.2rem; }
-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.25rem; }
-
+/* ---------- 3. MENULINJE ---------- */
+.linje { position: sticky; top: 0; z-index: 20; background: var(--graes); }
+.linje .ramme { display: flex; align-items: center; gap: 8px; min-height: 68px; }
+.navn { flex: 1; position: relative; z-index: 2; color: inherit; text-decoration: none; font: 500 23px/1.1 Newsreader, Georgia, serif; letter-spacing: -.01em; }
+.til-kontakt { position: relative; z-index: 2; display: flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1.5px solid currentColor; border-radius: 4px; color: inherit; font-size: 16px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+.til-kontakt:hover { background: var(--tekst); color: #fff; }
 .menu-knap { display: none; }
-.js .menu-knap {
-  display: block; min-height: 48px; padding: 0 1.25rem;
-  background: transparent; color: #fff; border: 2px solid #fff; border-radius: 999px;
-  font: inherit; font-weight: bold; cursor: pointer;
-}
-.js nav { display: none; }
-.js nav.aaben { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.js nav.aaben a { padding: 0.75rem; width: 100%; text-align: center; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav a { color: inherit; text-decoration: none; }
 
-/* ---------- 5. SEKTIONER ---------- */
-main section { padding: 3.5rem max(1.25rem, calc((100% - var(--bredde)) / 2)); }
-#priser { background: var(--farve-lys); }
-.hero {
-  max-width: none; text-align: center; background: var(--farve-lys);
-  padding: 62vw 1.25rem  3rem;
-  background-image: url("billeder/hero.jpg");
-  background-size: 100% auto;
-  background-position: top;
-  background-repeat: no-repeat;
+@media (max-width: 999px) {
+  .js .menu-knap { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -11px; padding: 0; border: 0; background: none; position: relative; z-index: 2; cursor: pointer; }
+  .menu-knap i, .menu-knap i::before, .menu-knap i::after { content: ""; display: block; width: 26px; height: 2px; background: var(--tekst); transition: transform .25s, background .25s; }
+  .menu-knap i { position: relative; }
+  .menu-knap i::before { position: absolute; top: -8px; }
+  .menu-knap i::after { position: absolute; top: 8px; }
+  .aaben .menu-knap i { background: transparent; }
+  .aaben .menu-knap i::before { transform: translateY(8px) rotate(45deg); }
+  .aaben .menu-knap i::after { transform: translateY(-8px) rotate(-45deg); }
+  .js nav { position: fixed; inset: 0; height: 100dvh; padding: 132px var(--kant) 32px; background: var(--graes); overflow: auto; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+  .js .aaben nav { visibility: visible; opacity: 1; }
+  .aaben .ramme { position: relative; z-index: 1; }
+  nav a { display: flex; align-items: center; min-height: 66px; border-bottom: 1px solid #2c2d2755; font: 400 29px Newsreader, Georgia, serif; }
+  html:not(.js) .linje { position: static; }
+  html:not(.js) .linje .ramme { flex-wrap: wrap; }
+  html:not(.js) nav { width: 100%; }
 }
-.hero h1 { font-size: 1.9rem; margin-top: 0; }
-.hero p { max-width: 36rem; margin: 0 auto 1rem; }
-.hero .lille {margin-top: 1rem;}
-.lille { font-size: 0.95rem; }
-
-.knap {
-  display: block; min-height: 48px; padding: 0.75rem 1.5rem;
-  background: var(--farve-accent); color: #fff; text-decoration: none;
-  font-weight: bold; text-align: center; border: none; border-radius: 999px;
-  font-family: inherit; font-size: 1rem; cursor: pointer;
-}
-
-.prisliste { list-style: none; padding: 0; }
-.prisliste li {
-  display: flex; justify-content: space-between; gap: 1rem;   /* navn til venstre, pris til højre */
-  padding: 0.75rem 0; border-bottom: 1px solid #ddd;
+@media (max-width: 350px) { .navn { font-size: 20px; } .til-kontakt { padding: 0 10px; } }
+@media (min-width: 1000px) {
+  .linje .ramme { min-height: 76px; gap: 32px; }
+  .navn { font-size: 27px; }
+  nav ul { display: flex; gap: 30px; }
+  nav a { display: flex; align-items: center; min-height: 44px; font-size: 17px; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  nav .kun-mobil { display: none; }
+  .til-kontakt { order: 3; }
 }
 
-.note {
-  background: var(--farve-lys); border-left: 4px solid var(--farve-primaer);
-  padding: 0.75rem 1rem; border-radius: 0 8px 8px 0;
+/* ---------- 4. TOPPEN: tekst først, så hele billedet i fuld bredde ---------- */
+.top { background: var(--graes); }
+.top .ramme { padding-block: 18px 26px; }
+.top h1 { font-size: clamp(32px, 10.4vw, 72px); line-height: 1; letter-spacing: -.03em; margin-bottom: 14px; }
+.top h1 span { display: block; }
+.top p { margin-bottom: 18px; line-height: 1.5; }
+.top img { height: clamp(330px, 108vw, 560px); object-fit: cover; object-position: 50% 12%; }
+@media (min-width: 760px) {
+  .top .ramme { display: grid; grid-template-columns: max-content minmax(0, 430px); justify-content: space-between; gap: 24px clamp(28px, 4vw, 64px); align-items: end; padding-block: clamp(16px, 2.6vh, 36px) clamp(28px, 4vh, 44px); }
+  .top h1 { font-size: clamp(42px, 6.1vw, 98px); margin: 0; white-space: nowrap; min-width: max-content; }
+  .top img { height: clamp(400px, calc(100svh - 330px), 760px); object-position: 50% 22%; }
 }
 
-/* Billedet af terapirummet */
-.rum { margin: 1.5rem 0; }
-.rum img {
-  display: block; width: 100%; height: auto;
-  aspect-ratio: 16 / 9; object-fit: cover;   /* samme form, uanset hvilket billede vi vælger */
-  border-radius: 12px;
-}
-.rum figcaption { margin-top: 0.5rem; font-size: 0.95rem; }
-/* Kort med det, jeg hjælper med */
-.hjaelp { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.hjaelp li {
-  padding: 1rem 1.25rem;
-  background:var(--farve-lys);
-  border-left: 4px solid var(--farve-primaer);
-  border-radius: 0 8px 8px 0;
+/* ---------- 5. DET HJÆLPER JEG MED: fem ruder ---------- */
+.lys { --flyt: 0%; background: var(--graes); position: relative; isolation: isolate; overflow: clip; }
+.ruder-afsnit { padding-block: var(--luft); }
+/* Lyset: to skrå felter, der flytter sig langsomt, når man ruller */
+.lys::before { content: ""; position: absolute; z-index: -1; inset: -10% auto -10% 34%; width: 62%; background: linear-gradient(90deg, var(--sol) 47%, transparent 47% 51%, var(--sol) 51%); transform: translateX(var(--flyt)) skewX(-26deg); }
+.ruder-afsnit h2 { margin-bottom: clamp(18px, 2vw, 28px); }
+.intro { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.5; margin-bottom: clamp(32px, 4vw, 60px); }
+.ruder { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; padding: 7px; }
+.ruder li { position: relative; padding: 22px 20px 24px; box-shadow: 0 0 0 7px var(--hvid); transition: background .5s; }   /* ingen bundfarve: lyset falder igennem ruden */
+.ruder li:hover { background: #fdfdf999; }
+.ruder h3 { margin-bottom: 8px; }
+.ruder a { color: inherit; text-decoration-color: var(--rosa); text-decoration-thickness: 1.5px; }
+.ruder a::after { content: ""; position: absolute; inset: 0; }   /* hele ruden kan trykkes på */
+.ruder p { font-size: 17px; line-height: 1.55; }
+@media (min-width: 680px) { .ruder { grid-template-columns: repeat(6, 1fr); } .ruder li { grid-column: span 2; } .ruder li:nth-child(n+4) { grid-column: span 3; } }
+@media (min-width: 1180px) {
+  .ruder { grid-template-columns: repeat(5, 1fr); padding: 10px; gap: 10px; }
+  .ruder li, .ruder li:nth-child(n+4) { grid-column: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 72px; padding: 26px 22px 28px; box-shadow: 0 0 0 10px var(--hvid); }
+  .ruder h3 { margin: 0; }
 }
 
-/* ---------- 6. FORMULAR ---------- */
-.booking { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
-.booking label { display: block; font-weight: bold; margin-bottom: 0.25rem; }
-.booking input,
-.booking select,
-.booking textarea {
-  width: 100%; min-height: 48px; padding: 0.6rem 0.75rem;
-  font: inherit; color: inherit;
-  border: 2px solid #8a8a8a;            /* 3,5:1 mod hvid: kanten kan ses */
-  border-radius: 8px; background: #fff;
-}
-/* Afkrydsningsfelter og radioknapper skal ikke være 100% brede */
-.booking input[type="checkbox"],
-.booking input[type="radio"] { width: auto; min-height: 0; margin-right: 0.5rem; }
-.booking fieldset { border: 2px solid #ddd; border-radius: 8px; padding: 0.75rem 1rem; }
-.booking legend { font-weight: bold; padding: 0 0.25rem; }
+/* ---------- 8. PRISER: skrevet som to hele sætninger ---------- */
+.priser { background: var(--tekst); color: #f3f3e9; padding-block: var(--luft); }
+.priser .ramme { display: grid; gap: 30px; }
+.saetninger p { font: 300 clamp(29px, 3.7vw, 52px)/1.22 Newsreader, Georgia, serif; letter-spacing: -.015em; max-width: 21em; margin-bottom: .6em; }
+.saetninger strong { font-weight: 500; color: var(--graes); white-space: nowrap; }
+.priser a { color: inherit; }
+.priser :focus-visible { outline-color: #fff; }
+@media (min-width: 1000px) { .priser .ramme { grid-template-columns: 1fr 2.3fr; gap: 40px 64px; } .priser .tilskud { grid-column: 2; } }
 
-/* ---------- 7. FOOTER ---------- */
-footer {
-  display: flex; flex-direction: column; gap: 1.25rem;
-  padding: 2rem 1.25rem; background: var(--farve-primaer); color: #fff;
-  text-align: center; font-size: 0.95rem;
-}
-footer a { color: #fff; }
-footer h2 { color: #fff; font-size: 1.1rem; margin-bottom: 0.4rem; }
+/* ---------- 9. KONTAKT ---------- */
+.kontakt .ramme { display: grid; gap: 40px; }
+.kontakt .direkte { font-size: 20px; margin-top: 10px; }
+.kontakt .direkte a { display: inline-flex; align-items: center; min-height: 44px; }
+.booking { background: var(--hvid); padding: clamp(24px, 3.4vw, 48px) clamp(18px, 3.4vw, 48px); display: grid; gap: 26px; align-content: start; }
+.booking label, .booking legend { font-weight: 600; }
+.booking legend { padding: 0; margin-bottom: 10px; }
+.booking fieldset { border: 0; margin: 0; padding: 0; }
+.booking input:not([type=radio]) { display: block; width: 100%; min-height: 54px; margin-top: 8px; padding: 0 14px; border: 1.5px solid #6e705f; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+.valg { display: flex; flex-wrap: wrap; gap: 8px; }
+.valg label { position: relative; flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 1.5px solid #6e705f; border-radius: 4px; font-weight: 500; cursor: pointer; transition: background .2s; }
+.valg label:hover { background: var(--sol); }
+.valg label:has(:checked) { background: var(--graes); border-color: var(--tekst); }
+.valg input { width: 20px; height: 20px; margin: 0; accent-color: var(--tekst); }
+.booking .lille { font-size: 16px; }
+.booking [role=status]:empty { display: none; }
+.booking [role=status] { padding: 16px 18px; background: var(--graes); max-width: none; }
+.akut { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--tekst); }
+@media (min-width: 900px) { .kontakt .ramme { grid-template-columns: 1fr 1.15fr; grid-template-rows: auto 1fr; gap: 40px clamp(48px, 7vw, 112px); } .booking { grid-column: 2; grid-row: 1 / 3; align-self: start; } }
+
+/* ---------- 10. FOOTER ---------- */
+footer { padding-block: 40px; font-size: 17px; }
+footer .ramme { display: grid; gap: 22px; }
+footer address { font-style: normal; }
 footer p { margin: 0; }
-address { font-style: normal; }
-.ikoner { display: flex; justify-content: center; gap: 0.75rem; }
-.ikoner a { border-radius: 50%; }
-.ikoner { display: flex; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
-.ikon {
-  display: block; width: 3rem; height: 3rem; padding: 0.75rem;
-  background: #fff; border-radius:999px;
-  fill: none; stroke:var(--farve-primaer); stroke-width: 2; stroke-linejoin: round;
+footer strong { font: 500 23px Newsreader, Georgia, serif; }
+footer div a { padding-block: 10px; }
+@media (min-width: 820px) { footer .ramme { grid-template-columns: 1fr 1fr 1.5fr; gap: 48px; } }
+
+/* ---------- 11. TEKSTSIDE (privatlivspolitik) ---------- */
+.tekstside { padding-block: clamp(36px, 6vw, 80px) var(--luft); }
+.tekstside h1 { font-size: clamp(36px, 6vw, 76px); margin-bottom: 24px; }
+.tekstside h2 { font-size: clamp(27px, 2.6vw, 36px); margin: 1.6em 0 .5em; }
+.tekstside address { font-style: normal; }
+.tekstside li { margin-bottom: 6px; }
+
+/* ---------- 12. LYSET BEVÆGER SIG, når man ruller (styres i script.js) ---------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+/* ---------- 13. KORT PÅ FORSIDEN ---------- */
+.stor { font: 400 clamp(25px, 2.5vw, 36px)/1.3 Newsreader, Georgia, serif; letter-spacing: -.01em; max-width: 27em; text-wrap: balance; }
+.kort-om { padding-block: var(--luft); }
+.kort-om .ramme { display: grid; gap: 32px; }
+.kort-om img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 40% 70%; }
+.kort-om h2 { margin-bottom: 20px; }
+.kort-om a, .kort-kontakt .direkte a, .tilskud a { display: inline-flex; align-items: center; min-height: 44px; }
+.kort-kontakt { background: var(--graes); padding-block: var(--luft); }
+.kort-kontakt .ramme { display: grid; gap: 36px; }
+.kort-kontakt h2 { margin-bottom: 18px; }
+.kort-kontakt .knap { margin-top: 8px; }
+.direkte { font-size: 20px; }
+@media (min-width: 820px) {
+  .kort-om .ramme { grid-template-columns: 6fr 5fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .kort-kontakt .ramme { grid-template-columns: 1fr auto; gap: 64px; align-items: end; }
 }
 
-/* ---------- 8. STØRRE SKÆRME ---------- */
-@media (min-width: 768px) {
-  header { flex-direction: row; justify-content: space-between; }
-  .js .menu-knap { display: none; }
-  .js nav { display: flex; }
-  .hero { 
-    padding: 5rem max(1.25rem, calc((100% - var(--bredde)) / 2));
-background-image: linear-gradient(to right, var(--farve-lys)35%, transparent 65%), url("billeder/hero.jpg");
-background-size: cover; 
-background-position: 65% 20%;}
-    .hero-tekst { max-width: 45%; }
-  .hero h1 { font-size: 2.6rem; }
-  .knap { display: inline-block; }
-  .booking .knap { align-self: flex-start; }
-  footer {
-    flex-direction: row; justify-content: space-between; text-align: center;
-    padding-inline: max(1.25rem, calc((100% - var(--bredde)) / 2));
-  
+/* ---------- 14. UNDERSIDER ---------- */
+main h1 { font-size: clamp(44px, 7.4vw, 104px); line-height: 1; letter-spacing: -.03em; }
+nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.til-kontakt[aria-current] { background: var(--tekst); color: #fff; }
 
-  }
-    .hjaelp { grid-template-columns: 1fr 1fr; }
-}
-.oeveside {
-  margin: 0;
-  padding: 0.75rem 1rem;
-  background: #39573d;
-  color: #ffffff;
-  text-align: center;
-}
-/* ---------- 9. BREDERE INDHOLD ---------- */
-/* Tekst, priser og formular må ikke blive for brede at læse */
-main section > p, .prisliste, .note, .booking { max-width: 42rem; }
-
-@media (min-width: 768px) {
-  header { padding-inline: max(1.25rem, calc((100% - var(--bredde)) / 2)); }   /* flugter med resten */
-  .hjaelp { grid-template-columns: repeat(3, 1fr); }                    /* tre kort pr. række */
-}
+/* Det hjælper jeg med: lyset falder gennem hele siden */
+.sidetop { padding-block: clamp(32px, 5vw, 76px) clamp(28px, 4vw, 56px); }
+.sidetop h1 { margin-bottom: 20px; }
+.sidetop .intro { margin-bottom: 24px; }
+.genvej { list-style: none; display: flex; flex-wrap: wrap; gap: 0 26px; margin: 0; padding: 0; }
+.genvej a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; }
+.karm { display: grid; gap: 7px; padding: 7px; }
+.rude { box-shadow: 0 0 0 7px var(--hvid); padding: 28px 20px 32px; scroll-margin-top: 12px; }
+.rude h2 { font-size: clamp(33px, 4vw, 56px); margin-bottom: 18px; }
+.rude .stor { margin-bottom: .8em; }
+.obs { padding-top: 16px; border-top: 1px solid #2c2d2766; }
+.slut { padding-block: clamp(48px, 6vw, 88px) var(--luft); }
 @media (min-width: 900px) {
-  .om-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }   /* billedet er nu først */
-  .om-top .rum { margin: 0; order: -1; }                                                        /* flyt billedet forrest */
-}
-/* ---------- 10. CENTRERET INDHOLD ---------- */
-
-#om h3, #priser, #book { text-align: center; }     /* teksten i midten */
-#om h3 { margin-top: 3.5rem; }     /* samme luft som over de andre afsnit */
-
-/* Kasserne har en maksimal bredde og stilles i midten */
-#priser > p, #book > p, .prisliste, .booking { margin-inline: auto; }
-
-.booking { text-align: left; }                   /* formularen læses fra venstre */
-.hjaelp li { text-align: center; }
-
-@media (min-width: 768px) {
-  .booking .knap { align-self: center; }
-.hjaelp { display: flex; flex-wrap: wrap-reverse; justify-content: center; }   /* de to sidste kort i midten */
-.hjaelp li { flex: 0 1 calc((100% - 1.5rem) / 3); }                    /* tre kort pr. række */
-}
-/* ---------- 11. BALANCE ---------- */
-#om h3 { font-size: 1.5em; }                               /* samme størrelse som de andre overskrifter */
-.hjaelp li, .note {
-  border: 0px solid var(--farve-primaer);                  /* grøn kant hele vejen rundt */
-  border-radius: 12px;
+  .karm { gap: 10px; padding: 10px; }
+  .rude { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; padding: 56px 48px 60px; box-shadow: 0 0 0 10px var(--hvid); }
+  .slut { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  .slut p { margin: 0; } .slut .knap { flex: none; }
 }
 
-@media (min-width: 768px) {
-  .hero { text-align: left; }                              /* flugter med logoet og "Om mig" */
-  .hero p { margin-inline: 0; }
+/* Om mig */
+.om-top { padding-block: clamp(32px, 5vw, 76px) clamp(48px, 6vw, 88px); }
+.om-top .ramme { display: grid; gap: 28px; }
+.om-top h1 { margin-bottom: 18px; }
+.vindue { border: 7px solid var(--hvid); }
+.vindue img { aspect-ratio: 1; object-fit: cover; object-position: 50% 10%; }
+.om-tekst { padding-block: var(--luft); }
+.om-tekst .ramme { display: grid; gap: 52px; }
+.om-tekst h2, .rummet h2 { font-size: clamp(33px, 4vw, 56px); margin-bottom: 18px; }
+.rummet .ramme { margin-bottom: 32px; }
+.rummet > img { height: clamp(250px, 46vw, 640px); object-fit: cover; object-position: 50% 80%; }
+@media (min-width: 820px) {
+  .om-top .ramme { grid-template-columns: 1fr minmax(0, 480px); gap: clamp(40px, 7vw, 112px); align-items: end; }
+  .vindue { border-width: 10px; }
+  .om-tekst .ramme { grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 112px); }
 }
-/* ---------- BLØD RULNING ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior:smooth; }                /* det engelske ord for "blød" eller "glat" */
-}
-/* ---------- 12. OM MIG ---------- */
-#om .om-top h3 { margin: 1.75rem 0 0.25rem; font-size: 1.2rem; text-align:left; }
-@media (min-width: 900px) {
-  .om-top { grid-template-columns: 1fr 1.3fr; align-items: start; }
-   .om-top .side { position: sticky; top: 2rem; order: -1; }
-}
-.uddannelse { margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: var(--farve-lys); border-radius: 12px; }
-#om .side .uddannelse h3 { margin-top: 0; }
-.uddannelse p { margin-bottom: 0; }
-/* ---------- 13. TEKSTEN TONER FREM ---------- */
-@media screen and (prefers-reduced-motion: no-preference) {   /* kun hvis man ikke har slået animationer fra */
-  .venter { opacity:0; }
-  .vises { animation: ton-frem 1s ease backwards; }
-}
-@keyframes ton-frem {
-  from { opacity: 0; transform: translateY(0.75rem); }   /* starter usynlig og lidt længere nede */
-}
+
+/* Priser og kontakt */
+.priser.side { padding-block: clamp(36px, 5vw, 80px) var(--luft); }
+.kontakt { padding-block: clamp(32px, 5vw, 76px) var(--luft); }
+.kontakt h1 { margin-bottom: 20px; }
+.kontakt h2 { font-size: clamp(25px, 2.1vw, 30px); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 10px; }
